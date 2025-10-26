@@ -1,0 +1,17 @@
+// TODO: STEP 0: Done. Now, proceed to implement the random category loading functionality.
+$ajaxUtils.sendGetRequest(allCategoriesUrl, buildAndShowHomeHTML);
+[
+  { id:1, short_name:"L", name:"Lunch" },
+  { id:2, short_name:"D", name:"Dinner" },
+  ...
+]
+var randomCategory = chooseRandomCategory(categories);
+function chooseRandomCategory(categories) {
+  var randomIndex = Math.floor(Math.random() * categories.length);
+  return categories[randomIndex];
+}
+<a href="#" onclick="$dc.loadMenuItems({{randomCategoryShortName}});">
+var homeHtmlToInsertIntoMainPage = insertProperty(
+  homeHtml, "randomCategoryShortName", "'" + randomCategory.short_name + "'"
+);
+insertHtml("#main-content", homeHtmlToInsertIntoMainPage);
